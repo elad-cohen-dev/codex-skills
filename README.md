@@ -10,6 +10,6 @@ Install with Codex's skill installer from `elad-cohen-dev/codex-skills`, path `s
 
 ## Vibe coder
 
-[`skills/vibe-coder`](skills/vibe-coder/SKILL.md) guides a non-developer building a small web app with Codex: plain-language communication, small committed steps, and minimal ground rules for React, Node.js (Express), database models and migrations (Prisma + SQLite), and AI-agent features.
+[`skills/vibe-coder`](skills/vibe-coder/SKILL.md) guides a non-developer building a small web app with Codex: plain-language communication, small committed steps, and minimal ground rules for React, Node.js (Express), database models and migrations (Drizzle + libSQL/Turso), AI-agent features, and deploying to Render with a Turso database.
 
 Install with Codex's skill installer from `elad-cohen-dev/codex-skills`, path `skills/vibe-coder`, or copy the folder into `~/.codex/skills/`. Restart Codex, then invoke `$vibe-coder`.

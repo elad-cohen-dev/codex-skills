@@ -15,13 +15,18 @@ npm test
 
 ## Stack
 - client/: React + Vite + TypeScript
-- server/: Node.js + Express + TypeScript, Prisma + SQLite
+- server/: Node.js + Express + TypeScript, Drizzle + libSQL (local file in dev, Turso online)
 - Secrets in `.env` (see `.env.example`), never committed
 
 ## Rules
-- Every schema change goes through `npx prisma migrate dev --name <change>`; never edit an applied migration.
+- Every schema change: `npx drizzle-kit generate --name <change>` then `npx drizzle-kit migrate`; never edit an applied migration, never `drizzle-kit push`.
 - Commit after each working step.
 - Run typecheck and tests before saying a change is done.
+
+## Online
+- Live URL: <not deployed yet>
+- Render service: <name> (https://dashboard.render.com/)
+- Turso database: <name> (https://app.turso.tech/elad-cohen-dev)
 
 ## Decisions
 - <YYYY-MM-DD> <decision and why>

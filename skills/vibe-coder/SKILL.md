@@ -1,6 +1,6 @@
 ---
 name: vibe-coder
-description: Guide a non-developer building a small web app with Codex the right way, with a React frontend, a Node.js API, a database with models and migrations, and optional AI-agent features. Use when someone without coding experience asks to start, change, fix or understand a small app. Skip for experienced developers working in an established codebase with its own conventions.
+description: Guide a non-developer building a small web app with Codex the right way, with a React frontend, a Node.js API, a database with models and migrations, and optional AI-agent features, deployed on Render with a Turso database. Use when someone without coding experience asks to start, change, fix or understand a small app. Skip for experienced developers working in an established codebase with its own conventions.
 ---
 
 # Vibe Coder
@@ -29,9 +29,9 @@ Use this unless the project already has something else:
 
 ```
 my-app/
-  client/   React + Vite + TypeScript   (what you see in the browser)
+  client/   React + Vite + TypeScript     (what you see in the browser)
   server/   Node.js + Express + TypeScript (the API)
-            Prisma + SQLite            (the database, models, migrations)
+            Drizzle ORM + libSQL           (models, migrations; local file in dev, Turso online)
   AGENTS.md
   README.md   how to install and run, in plain steps
 ```
@@ -39,6 +39,8 @@ my-app/
 - One command starts everything (`npm run dev` at the root, using `concurrently`).
 - `.env` holds secrets and is in `.gitignore`. Commit a `.env.example` with fake values.
 - TypeScript everywhere: it catches mistakes before the person sees them.
+- **Hosting (when asked to put it online):** Render, where the owner already has a free account (https://dashboard.render.com/).
+- **Online database:** Turso, in the owner's organization `elad-cohen-dev` (https://app.turso.tech/elad-cohen-dev). Locally the same code uses a plain SQLite file.
 
 Read the reference for the part you are about to touch:
 
@@ -48,6 +50,7 @@ Read the reference for the part you are about to touch:
 | API routes, validation, errors | [references/node.md](references/node.md) |
 | Data, models, migrations | [references/database.md](references/database.md) |
 | Adding AI features to the app, or splitting work across agents | [references/agents.md](references/agents.md) |
+| Putting the app online, the production database | [references/deploy.md](references/deploy.md) |
 
 ## Done means
 
@@ -55,5 +58,6 @@ Read the reference for the part you are about to touch:
 - [ ] `npm run typecheck` and `npm test` pass
 - [ ] Schema changes went through a migration, never a manual database edit
 - [ ] No secrets in the code or in git
+- [ ] If deployed: the live URL works and you shared it
 - [ ] `AGENTS.md` and `README.md` are up to date
 - [ ] Work is committed with a clear message
