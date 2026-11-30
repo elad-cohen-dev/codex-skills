@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vibe Coder"
+  short_description: "Build small apps the right way, no coding needed"
+  default_prompt: "Use $vibe-coder to help me build a small app: "
